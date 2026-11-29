@@ -27,6 +27,19 @@ Use the home hero pause button or the browser’s reduced-motion setting to paus
 - `public/models/` and `public/posters/` use matching basenames. Export GLB with Y up and the front facing +Z. Keep moving parts under their existing node names and preserve cloth morphs. Use Meshopt compression and JPEG or WebP textures.
 - `public/images/`, `public/brand/` and `public/video/` contain the studio backdrops, service photos, icons, sharing image and fallback videos. See [asset sources](ASSETS.md).
 
+## Premium upgrade content audit
+
+The `legacy` branch pins the published baseline at `a6d13f99c6d01f28c3d9060cb3d4b8e7c56759e8`. `content/site.ts` inventories its copy by section and route, with separate entries for shared controls and interactive states. Configuration-dependent messages and outgoing draft templates are copied from source into `conditionalCopy`. Add approved interface strings to `content/added-ui-text.md` during later stages.
+
+Use Node.js 22.18 or later for the audit. Install Chromium once, run the `legacy` and candidate builds on separate ports, then compare them.
+
+```sh
+npx playwright install chromium
+npm run content:audit -- http://localhost:3100 http://localhost:3101 --strict
+```
+
+`--strict` verifies the Stage 0 candidate against the original labels, headings, copy, image descriptions and metadata. For stages that add interface text, omit `--strict` to check that the original copy stays in order alongside the additions. The audit expands FAQs, switches service and comparison views, checks the mobile menu, and exercises the booking draft with synthetic data. The browser intercepts external requests throughout the audit. An installed Chromium binary can be selected with `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`.
+
 ## Booking and publication
 
 WhatsApp requests use the number supplied by the business. A visitor reviews and sends the draft in WhatsApp. The site does not send messages on a visitor's behalf. Business, partner and support forms prepare an email draft and offer a WhatsApp fallback.
