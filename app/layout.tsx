@@ -8,6 +8,7 @@ import JsonLd from '@/components/ui/JsonLd';
 import './tokens.css';
 import './globals.css';
 import './booking-and-comparison.css';
+import './depth.css';
 
 const permitIndex = process.env.INDEX_WEBSITE === 'true';
 
