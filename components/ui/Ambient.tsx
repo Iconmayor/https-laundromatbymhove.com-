@@ -1,13 +1,14 @@
 'use client';
 import dynamic from 'next/dynamic';
 import {useEffect,useState} from 'react';
+import {motion} from '@/lib/motion';
 const MotionEffects=dynamic(()=>import('./MotionEffects'),{ssr:false});
 
 export function Ambient(){
  const [active,setActive]=useState(false);
  useEffect(()=>{
   function start(){
-   if(scrollY<12)return;
+   if(scrollY<motion.scroll.activationOffset)return;
    setActive(true);window.removeEventListener('scroll',start);
   }
   start();window.addEventListener('scroll',start,{passive:true});

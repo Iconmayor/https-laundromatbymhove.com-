@@ -1,4 +1,5 @@
 'use client';
+import { homeBookingCopy } from '@/content/site';
 import dynamic from 'next/dynamic';
 import {useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
@@ -13,5 +14,5 @@ export default function HomeBooking(){
   const io=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){setReady(true);io.disconnect();}},{rootMargin:'500px'});
   io.observe(panel);return()=>io.disconnect();
  },[]);
- return <div ref={ref}>{ready?<InlineBooking/>:<Link href="/book" className="button primary">Open the booking form</Link>}</div>;
+ return <div ref={ref}>{ready?<InlineBooking/>:<Link href="/book" className="button primary">{homeBookingCopy.openTheBookingForm}</Link>}</div>;
 }

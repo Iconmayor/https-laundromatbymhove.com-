@@ -2,6 +2,7 @@
 import dynamic from 'next/dynamic';
 import {useEffect,useState} from 'react';
 import {usePathname} from 'next/navigation';
+import {motion} from '@/lib/motion';
 const Scene=dynamic(()=>import('./Scene'),{ssr:false});
 let deviceCanRender:boolean|undefined;
 function canUseWebGL(){
@@ -37,7 +38,7 @@ export default function Studio(){
    if(reduced.matches||document.documentElement.dataset.motion==='paused'){set(false,'reduced-motion');return;}
    if(saveData||(compact.matches&&(navigator.hardwareConcurrency||8)<=4)){set(false,'low-power');return;}
    if(sessionStorage.getItem('studio-light')==='1'){set(false,'device-fallback');return;}
-   handle=window.setTimeout(()=>{if(!canUseWebGL()){set(false,'webgl-unavailable');return;}set(true,'enabled');if(!rendererReady)startup=window.setTimeout(()=>{if(!rendererReady)set(false,'startup-timeout')},4500);},620);
+   handle=window.setTimeout(()=>{if(!canUseWebGL()){set(false,'webgl-unavailable');return;}set(true,'enabled');if(!rendererReady)startup=window.setTimeout(()=>{if(!rendererReady)set(false,'startup-timeout')},motion.scene.startupTimeout);},motion.scene.startDelay);
   }
   const ready=()=>{rendererReady=true;clearTimeout(startup)};
   const fail=()=>{rendererReady=false;clearTimeout(startup);sessionStorage.setItem('studio-light','1');set(false,'webgl-unavailable')};

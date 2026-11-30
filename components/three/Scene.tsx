@@ -10,7 +10,7 @@ import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.j
 import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import {sweepPath,servicePath} from '@/lib/scrollTimeline';
-import {timing} from '@/lib/easings';
+import {motion} from '@/lib/motion';
 gsap.registerPlugin(ScrollTrigger);
 type Slot={el:HTMLElement;model:string;kind:string;x:number;y:number;w:number;h:number};
 function useSlots(){const [slot,setSlot]=useState<Slot|null>(null);const path=usePathname();
@@ -38,9 +38,9 @@ function Actor({slot}:{slot:Slot}){const holder=useRef<T.Group>(null);const acce
  const move=(e:PointerEvent)=>{if(e.pointerType!=='mouse')return;pointer.current.x=(e.clientX/window.innerWidth-.5)*2;pointer.current.y=(e.clientY/window.innerHeight-.5)*2};window.addEventListener('pointermove',move,{passive:true});return()=>{active=false;delete el.dataset.live;trigger.kill();window.removeEventListener('pointermove',move)}},[slot.el,slot.model,slot.kind]);
  const last=useRef(0);
  useFrame((state,delta)=>{const root=holder.current;if(!root||!model||document.hidden)return;
- const t=state.clock.elapsedTime;if(start.current<0)start.current=t;const age=t-start.current;const p=story.current.p;const hero=slot.kind==='hero';const intro=hero&&slot.model==='mop'&&!slot.el.dataset.entered;const f=Math.min(1,age/timing.sweep);const frame=viewport.getCurrentViewport(camera,anchor);const wy=frame.height/size.height;const wx=frame.width/size.width;
+ const t=state.clock.elapsedTime;if(start.current<0)start.current=t;const age=t-start.current;const p=story.current.p;const hero=slot.kind==='hero';const intro=hero&&slot.model==='mop'&&!slot.el.dataset.entered;const f=Math.min(1,age/motion.scene.sweep);const frame=viewport.getCurrentViewport(camera,anchor);const wy=frame.height/size.height;const wx=frame.width/size.width;
  const relTop=slot.y-scrollY;const cx=slot.x+slot.w*.5;const cy=relTop+slot.h*.49;const fit=Math.min(slot.h*.86,slot.w*(slot.model==='mop'?1.2:1.05));let x=0,y=Math.sin(t*Math.PI*.5)*Math.min(11,slot.h*.02),z=0;const phone=slot.model.includes('phone');let tilt=phone?-.075:slot.model==='mop'?-.105:0;
- if(intro&&f<1){sweepPath.getPointAt(gsap.parseEase('power3.inOut')(f),pathPoint);x=pathPoint.x*Math.min(slot.w*.64,innerWidth*.26);y-=pathPoint.y*slot.h*.43;z=pathPoint.z*.35;tilt+=Math.sin(f*Math.PI*2)*.22}
+ if(intro&&f<1){sweepPath.getPointAt(gsap.parseEase(motion.ease.sweep)(f),pathPoint);x=pathPoint.x*Math.min(slot.w*.64,innerWidth*.26);y-=pathPoint.y*slot.h*.43;z=pathPoint.z*.35;tilt+=Math.sin(f*Math.PI*2)*.22}
  else {if(hero)slot.el.dataset.entered='true';servicePath.getPointAt(p,pathPoint);if(!hero){x+=pathPoint.x*slot.w*.32;y-=pathPoint.y*slot.h*.22;}if(slot.kind==='home'){x+=Math.sin(t*.9)*slot.w*.13;y+=Math.cos(t*1.8)*5;tilt+=Math.sin(t*.9)*.13}if(slot.kind==='office')x+=Math.sin(p*Math.PI*2)*slot.w*.14;}
  root.position.set((cx+x-size.width*.5)*wx,(size.height*.5-cy-y)*wy,z);
  const scalar=fit*wy*(intro?.84+.16*Math.min(1,f*2):1);

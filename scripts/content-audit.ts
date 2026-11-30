@@ -26,7 +26,7 @@ const homeSections = [
   'beforeAfter', 'pricing', 'app', 'business', 'coverage', 'booking',
 ];
 const missingPath = '/content-audit-page-not-found';
-const contentFile = new URL('../content/site.ts', import.meta.url);
+const contentFile = new URL('../content/legacy.ts', import.meta.url);
 
 async function readPage(page: Page, selector: string, sectionNames: string[] = []): Promise<PageCopy> {
   return page.evaluate(({ selector, sectionNames }) => {
@@ -191,7 +191,7 @@ async function captureSite(browser: Browser, origin: string, paths: string[]): P
       }
 
       if (path === '/services/laundry') {
-        for (const name of ['White shirt', 'Jackets', 'Native attire', 'Towels & bedding']) {
+        for (const name of ['White shirt', 'Jackets', 'Native attire', 'Towels & bedding', 'Everyday wear']) {
           await selectVariant(page, '.garment-section', name);
           snapshot.interactive[`garment/${name}`] = await readScope(page, '.garment-section');
         }
@@ -285,7 +285,7 @@ async function main() {
       if (Object.keys(legacy.pages['/'].sections).length !== homeSections.length) throw new Error('Homepage sections do not match the Stage 0 inventory.');
       const source = { legacyCommit: target, ...legacy };
       await writeFile(contentFile, `// Stage 0 copy from the frozen live site. Text is grouped in page order.\nexport const content = ${JSON.stringify(source, null, 2)} as const;\n`, { flag: 'wx' });
-      console.log(`Recorded ${Object.keys(legacy.pages).length} routes and ${Object.keys(legacy.interactive).length} interactive states in content/site.ts.`);
+      console.log(`Recorded ${Object.keys(legacy.pages).length} routes and ${Object.keys(legacy.interactive).length} interactive states in content/legacy.ts.`);
       return;
     }
     const candidate = await captureSite(browser, new URL(target).origin, paths);

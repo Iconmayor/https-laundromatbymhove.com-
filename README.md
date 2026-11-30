@@ -21,15 +21,15 @@ Use the home hero pause button or the browser’s reduced-motion setting to paus
 
 ## Update content
 
-- `lib/siteConfig.ts` contains the logo-linked brand settings, WhatsApp number, app destinations, services, coverage fields, and package details. Set a package's `from` price in naira once approved. Prices without a confirmed value lead to a quote enquiry.
-- `lib/faq.ts` and the service records contain public FAQ copy. `lib/terms.json` and `lib/privacy.json` hold the published business text.
-- `lib/easings.ts` and `lib/scrollTimeline.ts` contain timing and the 3D sweep and service movement paths.
+- `content/site.ts` contains the website copy, brand settings, WhatsApp number, app destinations, services, coverage fields and package details. Set a package's `from` price in naira once approved. Prices without a confirmed value lead to a quote enquiry.
+- FAQ copy lives in `content/site.ts`. `content/terms.json` and `content/privacy.json` hold the published legal text.
+- `app/tokens.css` contains the shared palette, typography, spacing and surface tokens. `lib/motion.ts` and `lib/scrollTimeline.ts` contain timing and the 3D sweep and service paths.
 - `public/models/` and `public/posters/` use matching basenames. Export GLB with Y up and the front facing +Z. Keep moving parts under their existing node names and preserve cloth morphs. Use Meshopt compression and JPEG or WebP textures.
 - `public/images/`, `public/brand/` and `public/video/` contain the studio backdrops, service photos, icons, sharing image and fallback videos. See [asset sources](ASSETS.md).
 
 ## Premium upgrade content audit
 
-The `legacy` branch pins the published baseline at `a6d13f99c6d01f28c3d9060cb3d4b8e7c56759e8`. `content/site.ts` inventories its copy by section and route, with separate entries for shared controls and interactive states. Configuration-dependent messages and outgoing draft templates are copied from source into `conditionalCopy`. Add approved interface strings to `content/added-ui-text.md` during later stages.
+The `legacy` branch pins the published baseline at `a6d13f99c6d01f28c3d9060cb3d4b8e7c56759e8`. `content/legacy.ts` keeps the Stage 0 inventory by section, route and interaction. The app reads its copy from `content/site.ts`. Configuration-dependent messages and outgoing draft templates are copied from source into `conditionalCopy`. Add approved interface strings to `content/added-ui-text.md` during later stages.
 
 Use Node.js 22.18 or later for the audit. Install Chromium once, run the `legacy` and candidate builds on separate ports, then compare them.
 
