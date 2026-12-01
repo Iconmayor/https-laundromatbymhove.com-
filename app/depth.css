@@ -1,0 +1,54 @@
+/* 3D depth layer: decorative only, no text. */
+.bubble-canvas{position:fixed;inset:0;width:100vw;height:100dvh;z-index:3;pointer-events:none}
+
+.depth-on .chapter-grid,
+.depth-on .service-index-grid,
+.depth-on .steps,
+.depth-on .pricing-grid{perspective:1400px}
+
+.depth-on .chapter .photo-reveal{transform-style:preserve-3d;will-change:transform,clip-path;backface-visibility:hidden}
+.depth-on .chapter-art{box-shadow:0 46px 90px -44px rgb(7 24 44 / 55%),0 1px 0 rgb(255 255 255 / 40%) inset}
+
+/* Pricing cards: CSS-variable rise so pointer tilt keeps the transform channel. */
+.depth-on .price-card{translate:0 calc(var(--rise,0) * 1px);scale:var(--scl,1)}
+.depth-on .price-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgb(255 255 255 / 55%) 50%,transparent 65%);opacity:0;transform:translateX(-30%);transition:opacity .4s,transform .8s var(--ease)}
+.depth-on .price-card{position:relative;overflow:hidden}
+.depth-on .price-card:hover::after{opacity:.7;transform:translateX(30%)}
+
+/* Magnetic buttons: individual `translate` composes with existing hover transforms. */
+.depth-on .button,.depth-on .nav-book{translate:calc(var(--mx,0) * 1px) calc(var(--my,0) * 1px)}
+
+/* Glossy specular edge on index links */
+.depth-on .index-card{transform-style:preserve-3d;transition:color .2s,padding-inline .3s var(--ease)}
+.depth-on .index-card:hover{padding-inline:8px}
+
+@media (prefers-reduced-motion:reduce){.bubble-canvas{display:none}}
+
+/* Hero floating real objects at varied depth (inspired by the reference "ingredient ballet"). */
+.hero-float{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;--px:0;--py:0;--sy:0}
+.hero-float-item{position:absolute;display:block;opacity:.9;filter:blur(var(--b,0)) drop-shadow(0 26px 22px rgb(2 12 24 / 45%));
+  translate:calc(var(--px) * var(--d) * -46px) calc(var(--py) * var(--d) * -34px + var(--sy) * var(--d) * 140px);
+  animation:float-bob 7s ease-in-out var(--k,0s) infinite}
+.hero-float-item img{width:100%;height:100%;object-fit:contain;animation:float-spin 16s ease-in-out var(--k,0s) infinite alternate;transform:rotate(var(--r,0deg))}
+@keyframes float-bob{0%,100%{transform:translateY(-9px)}50%{transform:translateY(11px)}}
+@keyframes float-spin{from{transform:rotate(calc(var(--r,0deg) - 9deg)) scale(.97)}to{transform:rotate(calc(var(--r,0deg) + 9deg)) scale(1.03)}}
+@media (max-width:767px){.hero-float-item:nth-child(n+4){display:none}.hero-float-item{opacity:.55}}
+
+/* Liquid edge below the hero */
+.liquid-edge{position:relative;z-index:5;height:22px;margin-top:-21px;pointer-events:none}
+.liquid-edge svg{display:block;width:100%;height:100%}
+.liquid-drop{position:absolute;top:2px;width:9px;height:12px;border-radius:50% 50% 55% 55%/62% 62% 42% 42%;background:linear-gradient(160deg,#cfe4ff,var(--brand-light));
+  box-shadow:inset -2px -2px 3px rgb(30 97 211 / 35%);opacity:0;animation:liquid-fall 5.4s cubic-bezier(.5,0,.9,.6) infinite}
+.liquid-drop:nth-of-type(1){left:18%}
+.liquid-drop:nth-of-type(2){left:57%;animation-delay:-1.9s}
+.liquid-drop:nth-of-type(3){left:83%;animation-delay:-3.6s}
+@keyframes liquid-fall{0%{opacity:0;transform:translateY(0) scale(.4)}12%{opacity:1;transform:translateY(5px) scale(1)}65%{opacity:1;transform:translateY(120px) scaleY(1.25)}100%{opacity:0;transform:translateY(190px) scaleY(1.4)}}
+@media (prefers-reduced-motion:reduce){.hero-float-item,.hero-float-item img,.liquid-drop{animation:none}.liquid-drop{display:none}}
+html[data-motion=paused] .hero-float-item,html[data-motion=paused] .hero-float-item img,html[data-motion=paused] .liquid-drop{animation-play-state:paused}
+
+/* Primary calls to action: soft pulse + light sweep so they read as the next step. */
+.depth-on .button.primary,.depth-on .nav-book,.depth-on .mobile-book{position:relative;overflow:hidden;animation:cta-pulse 3.2s ease-in-out infinite}
+.depth-on .button.primary::after,.depth-on .nav-book::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgb(255 255 255 / 45%) 50%,transparent 60%);transform:translateX(-120%);animation:cta-sweep 4.4s ease-in-out 1s infinite}
+@keyframes cta-pulse{0%,100%{box-shadow:0 8px 25px #234f8140}50%{box-shadow:0 8px 34px #609ff28c,0 0 0 6px #609ff21f}}
+@keyframes cta-sweep{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
