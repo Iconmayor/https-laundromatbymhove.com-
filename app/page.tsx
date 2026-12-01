@@ -6,6 +6,7 @@ import { TrustStrip, ServiceIndex, ServiceChapter, WasherShowcase, HowSteps, Pri
 import { AppShowcase } from '@/components/sections/Apps';
 import Compare from '@/components/sections/Compare';
 import HomeBooking from '@/components/sections/HomeBooking';
+import LiquidEdge from '@/components/ui/LiquidEdge';
 import { homePageCopy, site, services } from '@/content/site';
 
 export const metadata: Metadata = { alternates: { canonical: site.url } };
@@ -15,6 +16,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <LiquidEdge />
       <TrustStrip />
       <ServiceIndex />
       {services.map((service, index) => <ServiceChapter key={service.slug} service={service} index={index} />)}

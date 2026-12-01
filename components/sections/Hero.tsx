@@ -10,6 +10,7 @@ import BubbleField from '../ui/BubbleField';
 import Icon from '../ui/Icon';
 import BookAppLink from '../ui/BookAppLink';
 import StudioLoader from '../ui/StudioLoader';
+import HeroFloat from '../ui/HeroFloat';
 
 const defaultVariant: Variant = 'home-cleaning';
 
@@ -42,6 +43,7 @@ export default function Hero() {
         <img src="/images/studio-marble.webp" alt="" width="1664" height="920" fetchPriority="high" />
       </picture>
       <div className="hero-tone" aria-hidden="true" />
+      <HeroFloat variant={variant} />
       {variant === defaultVariant && <FloorDust hero />}
 
       <div className="shell hero-layout">

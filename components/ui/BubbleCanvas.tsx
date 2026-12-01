@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 type Bubble = { x: number; y: number; r: number; vx: number; vy: number; ph: number; hue: number; temp: boolean; age: number };
 type Bit = { x: number; y: number; vx: number; vy: number; r: number; a: number; hue: number };
 type Ring = { x: number; y: number; r: number; a: number };
+type Drop = { x: number; y: number; vx: number; vy: number; r: number; a: number };
 
 /**
  * Interactive iridescent soap bubbles on a single fixed 2D canvas.
@@ -23,6 +24,7 @@ export default function BubbleCanvas() {
     const bubbles: Bubble[] = [];
     const bits: Bit[] = [];
     const rings: Ring[] = [];
+    const drops: Drop[] = [];
     const mouse = { x: -999, y: -999 };
     let w = 0, h = 0, raf = 0, last = 0, t = 0, scrollV = 0, lastY = scrollY, nextBrush = 0;
 
@@ -50,6 +52,15 @@ export default function BubbleCanvas() {
       }
       rings.push({ x: b.x, y: b.y, r: b.r, a: 0.7 });
       if (b.temp) b.y = -999; else Object.assign(b, spawn(false));
+    }
+    function splash(x: number, y: number, power = 1) {
+      const n = Math.round(16 * power);
+      for (let i = 0; i < n; i++) {
+        const a = -Math.PI / 2 + rnd(-0.95, 0.95), s = rnd(140, 380) * power;
+        drops.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: rnd(1.4, 4.2), a: 1 });
+      }
+      rings.push({ x, y, r: 6, a: 0.8 }, { x, y, r: 2, a: 0.6 });
+      if (drops.length > 160) drops.splice(0, drops.length - 160);
     }
     function resize() {
       const dpr = Math.min(2, devicePixelRatio || 1);
@@ -88,6 +99,13 @@ export default function BubbleCanvas() {
         if (p.a <= 0) { bits.splice(i, 1); continue; }
         ctx!.fillStyle = `hsla(${p.hue},100%,88%,${p.a})`; ctx!.beginPath(); ctx!.arc(p.x, p.y, p.r, 0, 6.283); ctx!.fill();
       }
+      for (let i = drops.length - 1; i >= 0; i--) {
+        const q = drops[i]; q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 760 * dt; q.vx *= Math.pow(0.35, dt); q.a -= dt * 0.9;
+        if (q.a <= 0 || q.y > h + 20) { drops.splice(i, 1); continue; }
+        const g = ctx!.createRadialGradient(q.x - q.r * 0.3, q.y - q.r * 0.3, 0, q.x, q.y, q.r * 1.3);
+        g.addColorStop(0, `rgba(235,247,255,${q.a})`); g.addColorStop(1, `rgba(96,159,242,${q.a * 0.75})`);
+        ctx!.fillStyle = g; ctx!.beginPath(); ctx!.ellipse(q.x, q.y, q.r, q.r * (1 + Math.min(0.9, Math.abs(q.vy) / 700)), Math.atan2(q.vy, q.vx) - Math.PI / 2 + Math.PI / 2, 0, 6.283); ctx!.fill();
+      }
       for (let i = rings.length - 1; i >= 0; i--) {
         const q = rings[i]; q.r += 90 * dt; q.a -= dt * 2.2;
         if (q.a <= 0) { rings.splice(i, 1); continue; }
@@ -102,10 +120,14 @@ export default function BubbleCanvas() {
     }
     const onMove = (e: PointerEvent) => { if (e.pointerType === 'mouse') { mouse.x = e.clientX; mouse.y = e.clientY; } };
     const onLeave = () => { mouse.x = mouse.y = -999; };
+    const onSplash = (e: Event) => {
+      const d = (e as CustomEvent<{ x: number; y: number; power?: number }>).detail;
+      if (d && !paused()) splash(d.x, d.y, d.power ?? 1);
+    };
     const onDown = (e: PointerEvent) => {
       let best: Bubble | null = null, bd = 1e9;
       for (const b of bubbles) { const d = Math.hypot(b.x - e.clientX, b.y - e.clientY); if (d < b.r + 16 && d < bd) { bd = d; best = b; } }
-      if (best) pop(best);
+      if (best) pop(best); else if (e.pointerType === 'mouse' || e.pointerType === 'touch') splash(e.clientX, e.clientY, 0.6);
     };
     const onBurst = (e: Event) => {
       const { x, y, count = 6 } = (e as CustomEvent<{ x: number; y: number; count?: number }>).detail || ({} as { x: number; y: number; count?: number });
@@ -125,6 +147,7 @@ export default function BubbleCanvas() {
     addEventListener('pointerdown', onDown, { passive: true });
     document.addEventListener('pointerleave', onLeave);
     addEventListener('bubble-burst', onBurst);
+    addEventListener('water-splash', onSplash);
     addEventListener('studio-brush', onBrush);
     addEventListener('studio-motion', sync);
     document.addEventListener('visibilitychange', sync);
@@ -132,7 +155,7 @@ export default function BubbleCanvas() {
     return () => {
       cancelAnimationFrame(raf);
       removeEventListener('resize', resize); removeEventListener('pointermove', onMove); removeEventListener('pointerdown', onDown);
-      document.removeEventListener('pointerleave', onLeave); removeEventListener('bubble-burst', onBurst); removeEventListener('studio-brush', onBrush);
+      document.removeEventListener('pointerleave', onLeave); removeEventListener('bubble-burst', onBurst); removeEventListener('water-splash', onSplash); removeEventListener('studio-brush', onBrush);
       removeEventListener('studio-motion', sync); document.removeEventListener('visibilitychange', sync); pref.removeEventListener('change', sync);
     };
   }, []);

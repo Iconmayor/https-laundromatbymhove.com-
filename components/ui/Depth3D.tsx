@@ -61,6 +61,18 @@ export default function Depth3D() {
           });
         }
 
+        // Water splashes: when each service picture enters view, and periodically under the hero mop.
+        const splash = (x: number, y: number, power = 1) => window.dispatchEvent(new CustomEvent('water-splash', { detail: { x, y, power } }));
+        gsap.utils.toArray<HTMLElement>('.chapter-art').forEach(el => {
+          ScrollTrigger.create({ trigger: el, start: 'top 70%', once: true, onEnter: () => {
+            const b = el.getBoundingClientRect();
+            splash(b.left + b.width * 0.5, Math.min(innerHeight - 40, b.bottom - 30), 1.4);
+            window.dispatchEvent(new CustomEvent('bubble-burst', { detail: { x: b.left + b.width * 0.5, y: b.bottom - 40, count: 8 } }));
+          } });
+        });
+        const timer = window.setInterval(() => { if (scrollY < innerHeight * 0.5 && !document.hidden) splash(innerWidth * (narrow ? 0.5 : 0.68), innerHeight * 0.8, 1); }, 4800);
+        cleanup.push(() => window.clearInterval(timer));
+
         // 3. Headlines un-mask upward.
         gsap.utils.toArray<HTMLElement>('.editorial-head h2, .chapter-copy h2, .feature-copy h2').forEach(el => {
           gsap.fromTo(el, { clipPath: 'inset(0 0 105% 0)', y: 34 },
