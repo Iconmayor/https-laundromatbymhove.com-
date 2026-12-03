@@ -5,7 +5,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { stages, variantOrder, type Variant } from '@/lib/siteConfig';
 import FloorDust from '../three/FloorDust';
-import Stage from '../three/Stage';
+import Stage, { heroPhotos } from '../three/Stage';
 import BubbleField from '../ui/BubbleField';
 import Icon from '../ui/Icon';
 import BookAppLink from '../ui/BookAppLink';
@@ -72,7 +72,7 @@ export default function Hero() {
               onClick={() => setVariant(service)}
             >
               <span className="mini-product">
-                <img src={`/posters/${stages[service].scene}.webp`} alt="" width="54" height="42" />
+                <img src={heroPhotos[stages[service].scene] ? `/images/hero/${heroPhotos[stages[service].scene]}.webp` : `/posters/${stages[service].scene}.webp`} alt="" width="54" height="42" />
               </span>
               <span>{stages[service].name}</span>
             </button>

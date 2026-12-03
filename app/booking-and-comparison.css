@@ -10,7 +10,7 @@
 }
 
 .comparison img { object-position: var(--photo-position, center); }
-.comparison-before { filter: brightness(.62) saturate(.64) contrast(.88); }
+.comparison-before { filter: none; }
 .comparison input { touch-action: pan-y; }
 .comparison:focus-within { outline-color: var(--brand-light); }
 

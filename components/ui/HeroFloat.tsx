@@ -47,7 +47,7 @@ export default function HeroFloat({ variant }: { variant: string }) {
     <div ref={box} className="hero-float" aria-hidden="true">
       {layout.map((it, i) => (
         <span key={variant + i} className="hero-float-item" style={{ left: it.l + '%', top: it.t + '%', width: it.s, height: it.s, '--d': it.d, '--b': it.b + 'px', '--r': it.r + 'deg', '--k': -it.k + 's', '--i': i } as CSSProperties}>
-          <img src={'/posters/' + files[i % files.length] + '.webp'} alt="" width="160" height="160" loading="lazy" decoding="async" />
+          <img src={(files[i % files.length] === 'cloth' ? '/images/hero/shirts' : '/posters/' + files[i % files.length]) + '.webp'} alt="" width="160" height="160" loading="lazy" decoding="async" />
         </span>
       ))}
     </div>

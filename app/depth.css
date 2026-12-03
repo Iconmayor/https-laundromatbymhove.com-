@@ -75,3 +75,22 @@ html[data-motion=paused] .hero-float-item,html[data-motion=paused] .hero-float-i
 :is(#home-cleaning,#office-cleaning,#fumigation,#upholstery-cleaning).chapter .stage-poster{inset:6% 8% 6%;width:84%;height:88%}
 :is(#home-cleaning,#office-cleaning,#fumigation,#upholstery-cleaning).chapter.chapter-swap .photo-caption{left:18px}
 @media (max-width:767px){:is(#home-cleaning,#office-cleaning,#fumigation,#upholstery-cleaning).chapter :is(.photo-reveal,.chapter-marble,.floor-dust,.stage){width:48%;height:50%}}
+
+/* Hero product photographs (background removed) with floating motion; scales on every device. */
+.stage[data-photo]{position:relative}
+.stage-photo{position:absolute;left:4%;top:3%;width:92%;height:92%;z-index:2;display:block;object-fit:contain;object-position:center bottom;pointer-events:none;
+  filter:drop-shadow(0 34px 26px rgb(2 12 24 / 55%)) drop-shadow(0 4px 6px rgb(2 12 24 / 35%));animation:photo-enter 1.4s var(--ease) both,photo-bob 6.5s ease-in-out 1.4s infinite;transform-origin:50% 92%}
+.stage-photo.photo-mop{object-position:center center;animation:photo-enter 1.4s var(--ease) both,mop-sweep 5.6s ease-in-out 1.4s infinite;transform-origin:50% 93%}
+.hero-stage[data-photo] .stage-shadow{left:20%;right:20%;bottom:3%;animation:shadow-pulse 6.5s ease-in-out infinite}
+@keyframes photo-enter{from{opacity:0;transform:translate3d(-14vw,18px,0) rotate(-12deg) scale(.9)}to{opacity:1;transform:none}}
+@keyframes photo-bob{0%,100%{transform:translateY(-8px) rotate(-1.2deg)}50%{transform:translateY(10px) rotate(1.4deg)}}
+@keyframes mop-sweep{0%,100%{transform:translateX(-4%) rotate(-3deg)}50%{transform:translateX(7%) rotate(3.5deg)}}
+@keyframes shadow-pulse{0%,100%{transform:scaleX(1);opacity:.6}50%{transform:scaleX(.88);opacity:.42}}
+@media (max-width:767px){.stage-photo{left:6%;width:88%}}
+@media (prefers-reduced-motion:reduce){.stage-photo,.stage-photo.photo-mop,.hero-stage[data-photo] .stage-shadow{animation:none}}
+html[data-motion=paused] .stage-photo,html[data-motion=paused] .hero-stage[data-photo] .stage-shadow{animation-play-state:paused}
+
+/* Before/after photos are now real paired shots: show them near their natural shape. */
+.comparison{aspect-ratio:1.5;max-width:min(100%,920px);margin-inline:auto}
+.comparison img{object-position:50% 50%}
+@media (max-width:767px){.comparison{aspect-ratio:1.1;min-height:0}}

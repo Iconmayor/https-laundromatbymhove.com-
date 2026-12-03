@@ -66,7 +66,7 @@ export default function Compare() {
         </div>
         <div ref={viewport} className="comparison" style={{ '--split': value + '%', '--photo-position': current.position } as CSSProperties}>
           <Image src={photo} fill sizes={photoSizes} alt={current.label + comparisonCopy.afterDescription} />
-          <Image className="comparison-before" src={photo} fill sizes={photoSizes} alt={current.label + comparisonCopy.beforeDescription} />
+          <Image className="comparison-before" src={'/images/comparison/' + current.id + '-before.webp'} fill sizes={photoSizes} alt={current.label + comparisonCopy.beforeDescription} />
           <span className="before-chip">{comparisonCopy.before}</span>
           <span className="after-chip">{comparisonCopy.after}</span>
           <span className="comparison-handle" aria-hidden="true"><i><Icon name="switch" size={21} /></i></span>
