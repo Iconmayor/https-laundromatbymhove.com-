@@ -15,12 +15,13 @@ export function ServicePhoto({service,priority=false}:{service:Service;priority?
  </div>
 }
 
+const swapped=new Set(['home-cleaning','office-cleaning','fumigation','upholstery-cleaning']);
 export function FeaturedPhoto({service,preview=false}:{service:Service;preview?:boolean}){
  const media=featuredMedia[service.slug];
  if(!media)return null;
  const src='/images/featured/'+media.file+'.webp';
  return <figure className={preview?'featured-inset':'featured-photo'}>
-   <Image src={src} alt={media.alt} fill sizes={preview?'(min-width: 768px) 180px, 110px':'(min-width: 768px) 320px, 42vw'} style={{objectPosition:media.position}}/>
+   <Image src={src} alt={media.alt} fill sizes={preview?(swapped.has(service.slug)?'(min-width: 1200px) 560px, (min-width: 768px) 46vw, 92vw':'(min-width: 768px) 180px, 110px'):'(min-width: 768px) 320px, 42vw'} style={{objectPosition:media.position}}/>
    {!preview&&(service.slug==='office-cleaning'||service.slug==='upholstery-cleaning'||service.slug==='fumigation')&&<figcaption>{editorialCopy.serviceIllustration}</figcaption>}
  </figure>;
 }
