@@ -94,3 +94,12 @@ html[data-motion=paused] .stage-photo,html[data-motion=paused] .hero-stage[data-
 .comparison{aspect-ratio:1.5;max-width:min(100%,920px);margin-inline:auto}
 .comparison img{object-position:50% 50%}
 @media (max-width:767px){.comparison{aspect-ratio:1.1;min-height:0}}
+
+/* Office hero: a framed photograph, kept clean and bright. */
+.stage-photo.photo-scrubber{left:5%;top:5%;width:90%;height:88%;object-fit:cover;object-position:35% 50%;border-radius:30px;border:3px solid rgb(255 255 255 / 85%);
+  filter:brightness(1.06) contrast(1.04) saturate(1.05);box-shadow:0 40px 70px -26px rgb(2 12 24 / 75%),0 0 0 10px rgb(160 205 255 / 14%),0 0 60px 6px rgb(96 159 242 / 26%);
+  animation:photo-enter 1.4s var(--ease) both,frame-sway 7s ease-in-out 1.4s infinite;transform-origin:50% 50%}
+@keyframes frame-sway{0%,100%{transform:perspective(1300px) rotateY(-5deg) rotateX(1.5deg) translateY(-7px)}50%{transform:perspective(1300px) rotateY(5deg) rotateX(-1deg) translateY(9px)}}
+@media (max-width:767px){.stage-photo.photo-scrubber{left:4%;width:92%;height:90%;border-radius:22px}}
+@media (prefers-reduced-motion:reduce){.stage-photo.photo-scrubber{animation:none}}
+html[data-motion=paused] .stage-photo.photo-scrubber{animation-play-state:paused}

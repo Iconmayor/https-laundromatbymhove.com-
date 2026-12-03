@@ -1,6 +1,6 @@
 'use client';
 import {useRef,useEffect} from 'react';
-export const heroPhotos:Record<string,string>={mop:'mop','white-shirt':'shirts',sprayer:'tank-sprayer'};
+export const heroPhotos:Record<string,string>={mop:'mop','white-shirt':'shirts',sprayer:'tank-sprayer',scrubber:'office-desk'};
 export default function Stage({model,label,kind='product',className=''}:{model:string;label:string;kind?:string;className?:string}){
  const photo=kind==='hero'?heroPhotos[model]:undefined;const ref=useRef<HTMLDivElement>(null);const vid=useRef<HTMLVideoElement>(null);
  useEffect(()=>{const el=ref.current;if(!el)return;delete el.dataset.video;let visible=false;const update=()=>{const v=vid.current;if(!v)return;const fallback=document.documentElement.dataset.studio==='fallback'&&!(navigator as Navigator&{connection?:{saveData:boolean}}).connection?.saveData;if(fallback&&visible&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.documentElement.dataset.motion!=='paused'){if(!v.getAttribute('src')){v.src=v.canPlayType('video/webm')?'/video/mop-loop.webm':'/video/mop-loop.mp4'}v.play().catch(()=>{});}else {v.pause();delete el.dataset.video;}};const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;update()});io.observe(el);window.addEventListener('studio-mode',update);window.addEventListener('studio-motion',update);window.dispatchEvent(new Event('studio-layout'));return()=>{io.disconnect();window.removeEventListener('studio-mode',update);window.removeEventListener('studio-motion',update)}},[model]);

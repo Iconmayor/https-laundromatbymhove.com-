@@ -5,7 +5,7 @@ type Item = { l: number; t: number; s: number; d: number; b: number; r: number; 
 const sets: Record<string, string[]> = {
   laundry: ['iron', 'kaftan', 'oxford', 'blazer', 'tee'],
   'home-cleaning': ['bucket', 'sprayer', 'cloth', 'bottle', 'towels'],
-  'office-cleaning': ['scrubber', 'extractor', 'bottle', 'cloth', 'sprayer'],
+  'office-cleaning': ['bottle', 'bucket', 'sprayer', 'towels', 'extractor'],
   fumigation: ['sprayer', 'bottle', 'extractor', 'construction-vacuum', 'bucket'],
 };
 // left%, top%, size px, depth (parallax), blur px, rotation deg, float phase
